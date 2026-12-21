@@ -1,0 +1,710 @@
+{
+  "cases": [
+    {
+      "n": 7,
+      "counts": {
+        "classes": 2045,
+        "statistics": 371,
+        "roots": 231,
+        "cells": 464
+      },
+      "regions": [
+        {
+          "cell": 435,
+          "zero_rows": [
+            367,
+            369,
+            370
+          ],
+          "reps": [
+            {
+              "code": "7bfcb",
+              "layers": [
+                1,
+                3,
+                3
+              ],
+              "row": 369,
+              "pilot_code": "000101010f0f0f",
+              "I": [
+                12,
+                0,
+                0,
+                3,
+                0,
+                0
+              ]
+            },
+            {
+              "code": "ffcde",
+              "layers": [
+                2,
+                3,
+                2
+              ],
+              "row": 370,
+              "pilot_code": "00000303031f1f",
+              "I": [
+                12,
+                0,
+                0,
+                4,
+                0,
+                0
+              ]
+            },
+            {
+              "code": "1f9df8",
+              "layers": [
+                3,
+                3,
+                1
+              ],
+              "row": 369,
+              "pilot_code": "0000000707073f",
+              "I": [
+                12,
+                0,
+                0,
+                3,
+                0,
+                0
+              ]
+            },
+            {
+              "code": "39df8",
+              "layers": [
+                3,
+                4
+              ],
+              "row": 367,
+              "pilot_code": "00000007070707",
+              "I": [
+                12,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "code": "7bfc0",
+              "layers": [
+                4,
+                3
+              ],
+              "row": 367,
+              "pilot_code": "000000000f0f0f",
+              "I": [
+                12,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "region": "left"
+        },
+        {
+          "cell": 436,
+          "zero_rows": [
+            367
+          ],
+          "reps": [
+            {
+              "code": "39df8",
+              "layers": [
+                3,
+                4
+              ],
+              "row": 367,
+              "pilot_code": "00000007070707",
+              "I": [
+                12,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "code": "7bfc0",
+              "layers": [
+                4,
+                3
+              ],
+              "row": 367,
+              "pilot_code": "000000000f0f0f",
+              "I": [
+                12,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "region": "interior"
+        },
+        {
+          "cell": 437,
+          "zero_rows": [
+            367,
+            368
+          ],
+          "reps": [
+            {
+              "code": "ffc4b",
+              "layers": [
+                1,
+                4,
+                2
+              ],
+              "row": 368,
+              "pilot_code": "00010101011f1f",
+              "I": [
+                12,
+                0,
+                0,
+                0,
+                2,
+                0
+              ]
+            },
+            {
+              "code": "1f8cde",
+              "layers": [
+                2,
+                4,
+                1
+              ],
+              "row": 368,
+              "pilot_code": "0000030303033f",
+              "I": [
+                12,
+                0,
+                0,
+                0,
+                2,
+                0
+              ]
+            },
+            {
+              "code": "39df8",
+              "layers": [
+                3,
+                4
+              ],
+              "row": 367,
+              "pilot_code": "00000007070707",
+              "I": [
+                12,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "code": "7bfc0",
+              "layers": [
+                4,
+                3
+              ],
+              "row": 367,
+              "pilot_code": "000000000f0f0f",
+              "I": [
+                12,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          "region": "right"
+        }
+      ],
+      "boundaries": [
+        {
+          "side": "left",
+          "root": 217,
+          "factor_id": 212,
+          "factor": [
+            1,
+            -8,
+            10
+          ],
+          "lo": "81291/524288",
+          "hi": "162583/1048576",
+          "tex": "\\frac{4-\\sqrt{6}}{10}"
+        },
+        {
+          "side": "right",
+          "root": 218,
+          "factor_id": 209,
+          "factor": [
+            1,
+            -10,
+            15
+          ],
+          "lo": "71323/131072",
+          "hi": "570585/1048576",
+          "tex": "\\frac{5+\\sqrt{10}}{15}"
+        }
+      ],
+      "witnesses": [
+        {
+          "code": "ffcde",
+          "layers": [
+            2,
+            3,
+            2
+          ],
+          "row": 370,
+          "pilot_code": "00000303031f1f",
+          "I": [
+            12,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          "domain": "0<e<L",
+          "coeff": [
+            -4,
+            36,
+            -72,
+            40
+          ],
+          "cells": [
+            0,
+            434
+          ],
+          "sturm_witness": {
+            "code": "ffcde",
+            "layers": [
+              2,
+              3,
+              2
+            ],
+            "row": 370,
+            "pilot_code": "00000303031f1f",
+            "I": [
+              12,
+              0,
+              0,
+              4,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "code": "1f8cde",
+          "layers": [
+            2,
+            4,
+            1
+          ],
+          "row": 368,
+          "pilot_code": "0000030303033f",
+          "I": [
+            12,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "domain": "U<e<1",
+          "coeff": [
+            -2,
+            24,
+            -72,
+            80,
+            -30
+          ],
+          "cells": [
+            438,
+            462
+          ],
+          "sturm_witness": {
+            "code": "ffc4b",
+            "layers": [
+              1,
+              4,
+              2
+            ],
+            "row": 368,
+            "pilot_code": "00010101011f1f",
+            "I": [
+              12,
+              0,
+              0,
+              0,
+              2,
+              0
+            ]
+          }
+        },
+        {
+          "code": "ffdf8",
+          "layers": [
+            3,
+            2,
+            2
+          ],
+          "row": 343,
+          "pilot_code": "00000007071f1f",
+          "I": [
+            10,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          "domain": "e=1",
+          "coeff": [
+            -4,
+            36,
+            -36
+          ],
+          "cells": [
+            463,
+            463
+          ],
+          "sturm_witness": {
+            "code": "ffdfb",
+            "layers": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "row": 344,
+            "pilot_code": "00010107071f1f",
+            "I": [
+              10,
+              0,
+              6,
+              0,
+              2,
+              0
+            ]
+          }
+        }
+      ],
+      "inputs": {
+        "replay/orders.py": "027344c0bbd80cd86fdfe363c19febf7d792d071a150569809ec255fce1764b1",
+        "replay/data/seven-certificate.json": "e919988dc57474ccfb40d96826fd8088b06cb0309a314bb61a37b777e0182b86",
+        "replay/data/seven-pilot.json.gz": "32d5d70e05f93d9da809a1fe99155db3c0a4e650a010a058b8e9d8f245dc6ef2"
+      },
+      "epsilon_one": {
+        "minima": [
+          {
+            "code": "7bfde",
+            "layers": [
+              2,
+              2,
+              3
+            ],
+            "row": 343,
+            "pilot_code": "000003030f0f0f",
+            "I": [
+              10,
+              0,
+              6,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "code": "ffdf8",
+            "layers": [
+              3,
+              2,
+              2
+            ],
+            "row": 343,
+            "pilot_code": "00000007071f1f",
+            "I": [
+              10,
+              0,
+              6,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "code": "ffdfb",
+            "layers": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "row": 344,
+            "pilot_code": "00010107071f1f",
+            "I": [
+              10,
+              0,
+              6,
+              0,
+              2,
+              0
+            ]
+          },
+          {
+            "code": "1fbfde",
+            "layers": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "row": 344,
+            "pilot_code": "000003030f0f3f",
+            "I": [
+              10,
+              0,
+              6,
+              0,
+              2,
+              0
+            ]
+          }
+        ],
+        "B": -25,
+        "baseline_B": -17
+      }
+    },
+    {
+      "n": 8,
+      "counts": {
+        "classes": 16999,
+        "statistics": 1770,
+        "roots": 1203,
+        "cells": 2408
+      },
+      "regions": [
+        {
+          "region": "left",
+          "cell": 2333,
+          "reps": [
+            {
+              "row": 1767,
+              "code": "000000000f0f0f0f",
+              "layers": [
+                4,
+                4
+              ]
+            },
+            {
+              "row": 1768,
+              "code": "000000070707077f",
+              "layers": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "row": 1768,
+              "code": "00010101011f1f1f",
+              "layers": [
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "row": 1769,
+              "code": "0000030303033f3f",
+              "layers": [
+                2,
+                4,
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "region": "interior",
+          "cell": 2334,
+          "reps": [
+            {
+              "row": 1767,
+              "code": "000000000f0f0f0f",
+              "layers": [
+                4,
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "region": "right",
+          "cell": 2335,
+          "reps": [
+            {
+              "row": 1767,
+              "code": "000000000f0f0f0f",
+              "layers": [
+                4,
+                4
+              ]
+            },
+            {
+              "row": 1768,
+              "code": "000000070707077f",
+              "layers": [
+                3,
+                4,
+                1
+              ]
+            },
+            {
+              "row": 1768,
+              "code": "00010101011f1f1f",
+              "layers": [
+                1,
+                4,
+                3
+              ]
+            },
+            {
+              "row": 1769,
+              "code": "0000030303033f3f",
+              "layers": [
+                2,
+                4,
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "boundaries": [
+        {
+          "side": "left",
+          "root": 1166,
+          "factor_id": 1688,
+          "factor": [
+            1,
+            -10,
+            15
+          ],
+          "lo": "2354785/19220409",
+          "hi": "2026009/16536848",
+          "tex": "(5-\\sqrt{10})/15"
+        },
+        {
+          "side": "right",
+          "root": 1167,
+          "factor_id": 1688,
+          "factor": [
+            1,
+            -10,
+            15
+          ],
+          "lo": "14510839/26666893",
+          "hi": "12484830/22943651",
+          "tex": "(5+\\sqrt{10})/15"
+        }
+      ],
+      "witnesses": [
+        {
+          "domain": "0<e<L, R<e<1",
+          "row": 1769,
+          "code": "0000030303033f3f",
+          "layers": [
+            2,
+            4,
+            2
+          ],
+          "coeff": [
+            -4,
+            48,
+            -144,
+            160,
+            -60
+          ]
+        },
+        {
+          "domain": "e=1",
+          "row": 1552,
+          "code": "00000007071f1f1f",
+          "layers": [
+            3,
+            2,
+            3
+          ],
+          "coeff": [
+            -5,
+            54,
+            -54
+          ],
+          "B1": -34,
+          "B1_reference": -24
+        }
+      ],
+      "inputs": {
+        "replay/data/eight-certificate.json.gz": "fd210ce7d72f7fb8390e1ef5d01a853de8972dcfb25f7217d2af5610d02df6cc",
+        "replay/data/eight-cells.jsonl.gz": "f97b05e173ecb1f661710f450c750e7ebd8f693bee138ac4c7b4f2d40edafe30",
+        "replay/data/eight-check.json": "f194f0e61d88be77ffee6b726855e95632e7f0eb7da885f07f8417aa0fb1bd08",
+        "replay/verify.py": "a7c61f3a36e1f58d228a608bfa55e4780769f41452e5c1ddd17a2302054d4a4f",
+        "replay/review.py": "d566380726878124ca0cac29b1c814420178302ef88cde5a342a35ea9295cabc"
+      }
+    }
+  ],
+  "literature": [
+    {
+      "authors": "Surya",
+      "arxiv": "1110.6244v1",
+      "locator": "p. 3, Eqs. (2)-(3), pp. 2-4, 6-8",
+      "sample": "Intersections of two linear orders sampled by finite-temperature MCMC at N = 50.",
+      "observable": "Thermal averages of the action and order observables give numerical evidence for two phases.",
+      "comparison": "The dimensionless action equals 4e times B_e. This positive factor preserves ties and pointwise rankings.",
+      "url": "https://arxiv.org/pdf/1110.6244",
+      "pdf_bytes": 192703,
+      "pdf_sha256": "2c70b4bce880769ccb9e1f1816ee57b8b20bd1d2ee34a3e1a97006a91b20381b"
+    },
+    {
+      "authors": "Glaser, O'Connor and Surya",
+      "arxiv": "1706.06432v2",
+      "locator": "Sec. 2.2, Eqs. (1)-(2), Sec. 3.1, pp. 9-10, Secs. 4-5",
+      "sample": "Intersections of two linear orders, with N = 20 to 90 over the simulation series.",
+      "observable": "Finite-size scaling of thermal averages and the heat-capacity peak. Eq. (7) estimates the random-order contribution. Eq. (8) gives the bilayer contribution.",
+      "comparison": "The individual bilayer action is exact. The large-N comparison with typical three-layer orders leaves the finite equality classes undetermined.",
+      "url": "https://arxiv.org/pdf/1706.06432v2",
+      "pdf_bytes": 2184913,
+      "pdf_sha256": "7f67117a18a4f383ec43d836193297f37015bb956239c5420a5e2ba77d970231"
+    },
+    {
+      "authors": "Eichhorn, Mack, Le and Wagner",
+      "arxiv": "2605.27514v1",
+      "locator": "Sec. III.B, p. 25, Eq. (16), Sec. IV, Eqs. (32)-(34), Fig. 12, App. B",
+      "sample": "Nine generated classes, with n = 2048 in the main comparison.",
+      "observable": "Distances and discrimination probabilities between sampled classes using interval spectra and other graph observables.",
+      "comparison": "For comparable-pair count r > 0, the endpoint-inclusive spectrum satisfies S_(k+2) = n I_k / r. Recovering the raw interval counts requires r.",
+      "url": "https://arxiv.org/pdf/2605.27514v1",
+      "pdf_bytes": 6432353,
+      "pdf_sha256": "6e03a05dedb7375ff87a6fe49a34a0061103033e5a5792b814f06af6133d639d"
+    }
+  ],
+  "literature_inputs": {
+    "replay/data/literature.json": "c56fc2ec22772e302f64f3e85c37571cfa6fb1fc3c9c7329fd6f31aaf8b91a31"
+  }
+}

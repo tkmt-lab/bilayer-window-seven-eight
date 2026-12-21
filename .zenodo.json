@@ -1,0 +1,21 @@
+{
+  "title": "Minimization windows for balanced complete bilayers on seven and eight points",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "For the two-dimensional smoothed Benincasa-Dowker action A_e = 4e B_e with 0 < e <= 1, we compare all strict partial orders on seven and eight points up to directed isomorphism, with arbitrary order dimension and nonisomorphic duals counted separately. The balanced complete bilayer minimizes the action exactly on the closed windows [(4-sqrt6)/10, (5+sqrt10)/15] for n=7 (2,045 classes) and [(5-sqrt10)/15, (5+sqrt10)/15] for n=8 (16,999 classes). We list all minimizing directed types at both endpoints, in the interior (7: 5/2/4 types; 8: 4/1/4) and at e=1 (minimum action -100 with 4 types for n=7, -136 attained only by (3,2,3) for n=8). Outside the windows only strict competitors are given. Exact certificates and a standalone Python replay are included; a Lean file states the theorem and proves the reduction from certificate evidence, without formalizing the finite evidence. AI systems assisted with certificates, verification, literature comparison, replay code and drafting. Article and data are licensed under CC BY 4.0, software under Apache-2.0.",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tkmt-lab/bilayer-window-seven-eight",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

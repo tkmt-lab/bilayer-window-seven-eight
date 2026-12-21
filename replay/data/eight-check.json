@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "row": "r082-eight",
+  "unit": "u001",
+  "execution_errors": 0,
+  "evidence_sha256": "fd210ce7d72f7fb8390e1ef5d01a853de8972dcfb25f7217d2af5610d02df6cc",
+  "verify_sha256": "a7c61f3a36e1f58d228a608bfa55e4780769f41452e5c1ddd17a2302054d4a4f",
+  "classes": 16999,
+  "natural_labelings": 2800472,
+  "profiles": 1770,
+  "roots": 1203,
+  "strata": 2408,
+  "components": [
+    [
+      2333,
+      2335
+    ]
+  ]
+}

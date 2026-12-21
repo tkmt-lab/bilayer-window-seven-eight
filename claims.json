@@ -1,0 +1,79 @@
+{
+  "model": "Strict partial orders (irreflexive, transitive relations) on n labelled points, compared up to directed order isomorphism (a bijection preserving and reflecting <). A nonisomorphic dual counts as a separate type. No restriction on order dimension. For 0 <= k <= n-2, I_k(P) is the raw number of comparable pairs x < y whose open interval {z : x < z < y} has exactly k elements. With q = 1 - e, f_k(e) = q^k - 2 k e q^(k-1) + C(k,2) e^2 q^(k-2) (second term only for k >= 1, third only for k >= 2), B_e(P) = n - 2 e sum_k I_k(P) f_k(e), and the dimensionless two-dimensional smoothed Benincasa-Dowker action is A_e(P) = 4 e B_e(P). (a_1,...,a_s) denotes the ordinal sum of antichains of these sizes from bottom to top; T_n = (floor(n/2), ceil(n/2)) is the balanced complete bilayer.",
+  "domain": "n in {7, 8} only; smoothing parameter 0 < e <= 1. Each f_k is a polynomial in e and is evaluated at e = 1 by polynomial extension, giving weights (1, -2, 1, 0, ...). This extension is a formula convention, not a physical infrared condition.",
+  "claims": [
+    {
+      "id": "C1",
+      "statement": "Window theorem for n = 7: the set of e in (0,1] with A_e(T_7) <= A_e(P) for every 7-point strict order P is the closed interval [(4 - sqrt 6)/10, (5 + sqrt 10)/15]; on it the minimum is 4e(7 - 2e*12).",
+      "locations": ["paper.tex#sec:finite-window (Theorem, first theorem table, Proof)"],
+      "assumptions": "All 2,045 directed isomorphism classes of 7-point strict orders (371 distinct interval-count rows), 0 < e <= 1.",
+      "conclusion": "Closed window [L_7, U_7] with L_7 = (4-sqrt6)/10 (root of 10e^2-8e+1 below its vertex) and U_7 = (5+sqrt10)/15 (root of 15e^2-10e+1 above its vertex); certificate cells 435-437 are the only nonnegative cells.",
+      "evidence_type": "Exact rational Sturm certificate with root isolators, checked by the bundled readers; independent blind two-stage verification (record in VERIFICATION-RECORD.md).",
+      "evidence_files": ["replay/data/seven-certificate.json", "replay/data/seven-pilot.json.gz", "replay/seven.py", "replay/tables.json", "TABLES.md"],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "C2",
+      "statement": "Window theorem for n = 8: the corresponding set is the closed interval [(5 - sqrt 10)/15, (5 + sqrt 10)/15]; on it the minimum is 4e(8 - 2e*16).",
+      "locations": ["paper.tex#sec:finite-window (Theorem, first theorem table, Proof)"],
+      "assumptions": "All 16,999 directed isomorphism classes of 8-point strict orders (1,770 distinct interval-count rows; 2,800,472 naturally labelled relations), 0 < e <= 1.",
+      "conclusion": "Closed window [L_8, U_8], both endpoints roots 1166 and 1167 of the single factor 15e^2-10e+1, isolators below and above 1/3; certificate cells 2333-2335 are the only nonnegative cells.",
+      "evidence_type": "Exact production certificate (canonical forms, natural-label count 2,800,472 matched by an ideal-count recursion, rational root isolators), checked by the bundled verifier; independent blind two-stage verification.",
+      "evidence_files": ["replay/data/eight-certificate.json.gz", "replay/data/eight-check.json", "replay/data/eight-cells.jsonl.gz", "replay/verify.py", "replay/review.py", "replay/eight.py", "replay/tables.json", "TABLES.md"],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "C3",
+      "statement": "All minimizing directed order types inside the window.",
+      "locations": ["paper.tex#sec:finite-window (second theorem table)", "paper.tex#sec:certificate-index"],
+      "assumptions": "n in {7,8}; e = L_n, L_n < e < U_n, or e = U_n.",
+      "conclusion": "n = 7: left endpoint (3,4),(4,3),(1,3,3),(3,3,1),(2,3,2) [5 types, rows 367,369,370]; interior (3,4),(4,3) [2 types, row 367]; right endpoint (3,4),(4,3),(1,4,2),(2,4,1) [4 types, rows 367,368]. n = 8: left endpoint (4,4),(1,4,3),(3,4,1),(2,4,2) [4 types, rows 1767-1769]; interior (4,4) [1 type, row 1767]; right endpoint the same 4 types as the left endpoint. Each list is complete: it is the full inverse image of the zero rows, including nonisomorphic duals.",
+      "evidence_type": "Inverse image of zero rows over every certified representative; layer tuples recovered by peeling minimal layers; same certificates as C1/C2.",
+      "evidence_files": ["replay/tables.json", "replay/tables.md", "TABLES.md", "replay/check_index7.py", "replay/check_index8.py"],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "C4",
+      "statement": "Minimum and all minimizers at the domain endpoint e = 1 (polynomial extension).",
+      "locations": ["paper.tex#sec:finite-window (second theorem table, last proof paragraph)", "paper.tex#app:eight-endpoint"],
+      "assumptions": "n in {7,8}, e = 1, f_k(1) = (1,-2,1,0,...).",
+      "conclusion": "n = 7: min A_1 = -100 (B_1 = -25), attained exactly by (2,2,3),(3,2,2),(1,2,2,2),(2,2,2,1) [4 types, rows 343,344]; T_7 has B_1 = -17. n = 8: min A_1 = -136 (B_1 = -34), attained only by (3,2,3) [row 1552]; T_8 has B_1 = -24. The eight-point exterior witness of row 1274 has A_1 = -104, which is NOT the minimum.",
+      "evidence_type": "Minimum of coefficient sums over all 371 / 1,770 rows and expansion of every attaining row.",
+      "evidence_files": ["replay/tables.json", "replay/read_endpoint.py", "replay/check_section.py"],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "C5",
+      "statement": "Strict exterior witnesses: T_n is not a minimizer anywhere in (0,1] outside [L_n, U_n].",
+      "locations": ["paper.tex#sec:finite-window (Proof: excluding the complement)", "paper.tex#sec:assembly-limits"],
+      "assumptions": "n in {7,8}; 0 < e < L_n or U_n < e < 1 (and e = 1 via C4).",
+      "conclusion": "n = 7: (2,3,2) has D = 4(e-1)g(e) < 0 on 0<e<L_7 and (2,4,1) has D = -2(1-e)^2 h(e) < 0 on U_7<e<1; n = 8: (2,4,2) has D = -4(1-e)^2 h(e) < 0 on both open exterior pieces, with g = 10e^2-8e+1, h = 15e^2-10e+1. These are witnesses only; the full minimizer sets on the open exterior are not claimed.",
+      "evidence_type": "Exact sign of the witness polynomials on every exterior certificate cell.",
+      "evidence_files": ["replay/tables.json", "replay/seven.py", "replay/eight.py"],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    },
+    {
+      "id": "C6",
+      "statement": "Bundled replay.",
+      "locations": ["README.md#reproduction", "VERIFICATION-RECORD.md"],
+      "assumptions": "Python 3.10+ standard library only; files listed in MANIFEST.sha256.",
+      "conclusion": "check_packet.py verifies MANIFEST.sha256 and the stored certificate bytes, validates claim fields and references, checks the eight-point run record against the verifier and certificate, regenerates replay/tables.json, tables.md and tables.tex from the certificates and compares them byte for byte, runs every bundled reader and the table negative controls (representative removal, left/right root replacement and exchange), and checks both theorem tables and both certificate index tables in paper.tex against the regenerated tables; identical exit status and output under python3 -B and python3 -OB.",
+      "evidence_type": "Deterministic standalone Python replay.",
+      "evidence_files": ["check_packet.py", "replay/run.py", "MANIFEST.sha256"],
+      "reproduce": "python3 -B check_packet.py && python3 -OB check_packet.py"
+    }
+  ],
+  "formalization": "formal/Window.lean contains proof scripts for a reduction. The full file has not been type-checked. Only a modified excerpt without Mathlib or Iso was checked with Lean 4.35.0. The window conclusions window7 and window8 assume Catalogue, RootEvidence and Exterior. The finite evidence remains unformalized. L1_seven and L1_eight state the full claims without proofs.",
+  "not_claimed": [
+    "Any result for n >= 9 or any dependence of the window on size beyond the inclusion of the seven-point window in the eight-point window.",
+    "The full set of minimizers on the open exterior intervals 0 < e < L_n and U_n < e < 1; only strict witnesses against T_n are given there.",
+    "Thermal or path-integral averages, measures on orders, physical boundary or infrared conditions, or a continuum limit.",
+    "That e = 1 is physically distinguished; values at e = 1 use the polynomial extension of f_k.",
+    "Novelty or priority: no earlier statement of these finite classifications was found in the checked literature, but this is not asserted as a priority claim.",
+    "A machine-checked proof of the finite theorem or acceptance of the complete Lean file."
+  ],
+  "remaining_obligations": [
+    "Type-check formal/Window.lean with a pinned Lean 4 and Mathlib version, and formalize the finite certificate evidence (catalogue cover and uniqueness, root evidence, exterior witnesses) for n = 7 and n = 8.",
+    "Independent reader assessment of this release candidate (separate step, not part of this package)."
+  ]
+}

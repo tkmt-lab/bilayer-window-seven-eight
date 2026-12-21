@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+type: software
+message: "Cite the article and the exact supporting-code version."
+title: "Minimization windows for balanced complete bilayers on seven and eight points"
+version: "1.0.0"
+authors:
+  - family-names: Takimoto
+    given-names: Tatsuhiko
+    affiliation: Independent researcher
+license: Apache-2.0
+repository-code: "https://github.com/tkmt-lab/bilayer-window-seven-eight"
+preferred-citation:
+  type: article
+  title: "Minimization windows for balanced complete bilayers on seven and eight points"
+  authors:
+    - family-names: Takimoto
+      given-names: Tatsuhiko
+  version: "1.0.0"
+  license: CC-BY-4.0
+  year: 2026
+  url: "https://github.com/tkmt-lab/bilayer-window-seven-eight"

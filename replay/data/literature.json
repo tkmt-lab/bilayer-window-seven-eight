@@ -1,0 +1,35 @@
+[
+  {
+    "authors": "Surya",
+    "arxiv": "1110.6244v1",
+    "locator": "p. 3, Eqs. (2)-(3), pp. 2-4, 6-8",
+    "sample": "Intersections of two linear orders sampled by finite-temperature MCMC at N = 50.",
+    "observable": "Thermal averages of the action and order observables give numerical evidence for two phases.",
+    "comparison": "The dimensionless action equals 4e times B_e. This positive factor preserves ties and pointwise rankings.",
+    "url": "https://arxiv.org/pdf/1110.6244",
+    "pdf_bytes": 192703,
+    "pdf_sha256": "2c70b4bce880769ccb9e1f1816ee57b8b20bd1d2ee34a3e1a97006a91b20381b"
+  },
+  {
+    "authors": "Glaser, O'Connor and Surya",
+    "arxiv": "1706.06432v2",
+    "locator": "Sec. 2.2, Eqs. (1)-(2), Sec. 3.1, pp. 9-10, Secs. 4-5",
+    "sample": "Intersections of two linear orders, with N = 20 to 90 over the simulation series.",
+    "observable": "Finite-size scaling of thermal averages and the heat-capacity peak. Eq. (7) estimates the random-order contribution. Eq. (8) gives the bilayer contribution.",
+    "comparison": "The individual bilayer action is exact. The large-N comparison with typical three-layer orders leaves the finite equality classes undetermined.",
+    "url": "https://arxiv.org/pdf/1706.06432v2",
+    "pdf_bytes": 2184913,
+    "pdf_sha256": "7f67117a18a4f383ec43d836193297f37015bb956239c5420a5e2ba77d970231"
+  },
+  {
+    "authors": "Eichhorn, Mack, Le and Wagner",
+    "arxiv": "2605.27514v1",
+    "locator": "Sec. III.B, p. 25, Eq. (16), Sec. IV, Eqs. (32)-(34), Fig. 12, App. B",
+    "sample": "Nine generated classes, with n = 2048 in the main comparison.",
+    "observable": "Distances and discrimination probabilities between sampled classes using interval spectra and other graph observables.",
+    "comparison": "For comparable-pair count r > 0, the endpoint-inclusive spectrum satisfies S_(k+2) = n I_k / r. Recovering the raw interval counts requires r.",
+    "url": "https://arxiv.org/pdf/2605.27514v1",
+    "pdf_bytes": 6432353,
+    "pdf_sha256": "6e03a05dedb7375ff87a6fe49a34a0061103033e5a5792b814f06af6133d639d"
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "title": "Minimization windows for balanced complete bilayers on seven and eight points",
+  "version": "1.0.0",
+  "source_basis": "Accepted research archive of the author. source_sha256 is the SHA-256 of the archived file from which each package file was taken; archive paths are not published.",
+  "article": {
+    "paper.tex": "assembled from the adopted 12-page manuscript; theorem, proof and scope paragraphs unchanged apart from LaTeX label names; added title block, the reproduction/formalization/AI-assistance section, and package paths in the certificate index. Revised the reproduction section to describe the checks, conditional Lean text and documented AI roles. Added reading guidance for the finite computation, table headings, literature references and row 1274. The first table uses inline fractions throughout.",
+    "paper.pdf": "rebuilt from paper.tex in three pdfLaTeX passes as described in README.md"
+  },
+  "package_checks": "check_packet.py now validates the claim register and retains replay diagnostics. README.md, claims.json and VERIFICATION-RECORD.md describe the checks and the limits of the Lean excerpt. The manifest and check_packet.py require changes.md.",
+  "files": [
+    {
+      "file": "replay/data/seven-certificate.json",
+      "role": "seven-point Sturm certificate",
+      "source_sha256": "e919988dc57474ccfb40d96826fd8088b06cb0309a314bb61a37b777e0182b86",
+      "relation": "identical bytes"
+    },
+    {
+      "file": "replay/data/seven-pilot.json.gz",
+      "role": "seven-point pilot certificate (same enumeration code, n=7)",
+      "source_sha256": "32d5d70e05f93d9da809a1fe99155db3c0a4e650a010a058b8e9d8f245dc6ef2",
+      "relation": "identical bytes"
+    },
+    {
+      "file": "replay/data/eight-certificate.json.gz",
+      "role": "eight-point production certificate",
+      "source_sha256": "fd210ce7d72f7fb8390e1ef5d01a853de8972dcfb25f7217d2af5610d02df6cc",
+      "relation": "identical bytes"
+    },
+    {
+      "file": "replay/data/eight-check.json",
+      "role": "verifier output for the eight-point certificate",
+      "source_sha256": "f194f0e61d88be77ffee6b726855e95632e7f0eb7da885f07f8417aa0fb1bd08",
+      "relation": "identical bytes"
+    },
+    {
+      "file": "replay/data/eight-cells.jsonl.gz",
+      "role": "accepted per-cell projection of the eight-point certificate",
+      "source_sha256": "f97b05e173ecb1f661710f450c750e7ebd8f693bee138ac4c7b4f2d40edafe30",
+      "relation": "identical bytes"
+    },
+    {
+      "file": "replay/orders.py",
+      "role": "seven-point canonical form and decoding",
+      "source_sha256": "027344c0bbd80cd86fdfe363c19febf7d792d071a150569809ec255fce1764b1",
+      "relation": "identical bytes"
+    },
+    {
+      "file": "replay/verify.py",
+      "role": "eight-point certificate verifier",
+      "source_sha256": "a7c61f3a36e1f58d228a608bfa55e4780769f41452e5c1ddd17a2302054d4a4f",
+      "relation": "identical bytes"
+    },
+    {
+      "file": "replay/controls.py",
+      "role": "table negative controls",
+      "source_sha256": "27dad552a68b0bd6e787e97e061905c81a73803b70a07ff84125dee4bed6f173",
+      "relation": "identical bytes"
+    },
+    {
+      "file": "replay/tables.md",
+      "role": "accepted Markdown tables",
+      "source_sha256": "59ad3099817575bc7fe672c37efe93b3dd3d8c14bd00a1a4bf3da42dcbe2fe80",
+      "relation": "identical bytes"
+    },
+    {
+      "file": "replay/tables.tex",
+      "role": "accepted LaTeX tables",
+      "source_sha256": "f7be016e1ef12b6a8e0315e551c017b129fc58e1e2bb5d598ee3b7836c5bb15c",
+      "relation": "identical bytes"
+    },
+    {
+      "file": "replay/tables.json",
+      "role": "accepted JSON tables",
+      "source_sha256": "951c323320f63161f19522a51ecd1e1f505c7b8f79341cd143e7a1b43f10aa97",
+      "relation": "regenerated; equal to the accepted file except the per-case input-path keys and the literature input record"
+    },
+    {
+      "file": "replay/data/literature.json",
+      "role": "literature comparison rows",
+      "source_sha256": "951c323320f63161f19522a51ecd1e1f505c7b8f79341cd143e7a1b43f10aa97",
+      "relation": "the accepted 'literature' array, frozen; no literature checker is bundled"
+    },
+    {
+      "file": "replay/seven.py",
+      "role": "seven-point table builder",
+      "source_sha256": "242296a3c85a6ea4a160cc6cda2d8c1658e2a495a62bacbc97d8c0b3f956fe64",
+      "relation": "edited copy: package paths; removed cross-checks against unpublished review documents"
+    },
+    {
+      "file": "replay/eight.py",
+      "role": "eight-point table builder",
+      "source_sha256": "ba35e56aa10bbebe6c15c32bfdb3267d187a4225c36a9d5955bb739b33103e0c",
+      "relation": "edited copy: package paths; removed cross-checks against unpublished review documents and run records; added B_1=-34 and full run-record checks, including duplicate keys, source, digests and recomputed statistics"
+    },
+    {
+      "file": "replay/review.py",
+      "role": "per-cell projection",
+      "source_sha256": "97a10df4df8a588dc91ecefd7b063be6c687a813575e83cc39dc06e6a8c2d5cf",
+      "relation": "excerpt of cell_records only; assert replaced by explicit check"
+    },
+    {
+      "file": "replay/regenerate.py",
+      "role": "table generator",
+      "source_sha256": "c55a4d9df70fe848d7037d6c51186b24d14b1cdfa951392e07a591905cfa615e",
+      "relation": "edited copy: literature rows read from data/literature.json, strict JSON decoding and validation of stored table structure and input digests"
+    },
+    {
+      "file": "replay/check_section.py",
+      "role": "theorem-table reader",
+      "source_sha256": "f0799328e0ffa20581593ad751a5369faecb41645639bb824eac42db0451e1c7",
+      "relation": "edited copy: package paths; reads the proof fragment of paper.tex"
+    },
+    {
+      "file": "replay/appendix7.py",
+      "role": "seven-point left-endpoint example reader",
+      "source_sha256": "9f48f8bbc948a01cf66fd168694c3a6247225b6c7217b0efe6e6e619b0f7b551",
+      "relation": "edited copy: package paths"
+    },
+    {
+      "file": "replay/read_endpoint.py",
+      "role": "eight-point e=1 example reader",
+      "source_sha256": "d1fa7b2c49c335e16c04c504202f51c5d626145fd2d8e030313281b0b54ea43c",
+      "relation": "edited copy: package paths; 4 asserts replaced by explicit checks"
+    },
+    {
+      "file": "replay/check_index7.py",
+      "role": "seven-point index reader",
+      "source_sha256": "0230a71a501926887c19b1916b90c43b60f167a06bfb44a525d5cdcb1388c5ca",
+      "relation": "edited copy: package paths; reads paper.tex fragments"
+    },
+    {
+      "file": "replay/check_index8.py",
+      "role": "eight-point index reader",
+      "source_sha256": "d00d55a369a7d87130a95d047d0749185af774d63930e18bef0c7c37cdc419a9",
+      "relation": "edited copy: package paths; reads paper.tex fragments"
+    }
+  ],
+  "reader_revision": {
+    "record": "changes.md",
+    "previous_manifest_sha256": "7498347e75ef0c08cc9ef3c13b463ac482805ebcafcd3ea892c5991f4607fe9d",
+    "sha256": {
+      "changes.md": "0d728752b672220d0c4bc87e78a06c08aa15dcfab57c42c9457371a145391bfa",
+      "check_packet.py": "b8c6f239f13372355bb490cc1719b8c3363c9675418eb5ed6db52f3fd9b37d63",
+      "README.md": "859eb156934bb1cf77f71d49065575d4d66eb226aa7e96373fb672819e2e096c",
+      "paper.tex": "00ee7f6e77a90d8230b5d5d2f484a5b92dcae95e2a02f87d0bcae357a77efa4f",
+      "paper.pdf": "3740ed7d0f8f75fd47a5cfd031466db8431db1005c7666c2b290ea81475ee270"
+    }
+  }
+}

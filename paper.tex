@@ -1,0 +1,847 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Minimization windows for balanced complete bilayers on seven and eight points},
+  pdfauthor={Tatsuhiko Takimoto},
+  bookmarksopen=true}
+\pdfstringdefDisableCommands{\def\({}\def\){}}
+\author{Tatsuhiko Takimoto\\[3pt]\small Independent researcher}
+\date{\small Version 1.0.0}
+
+% Anchor at the table itself, even if the entire block moves to a new page.
+\newcommand{\LabelNextTable}[1]{%
+  \AddToHookNext{env/tabular/before}{%
+    \noindent\begin{minipage}{\linewidth}\centering\phantomsection\label{#1}}%
+  \AddToHookNext{env/center/end}{\end{minipage}}}
+\newcommand{\PageLink}[2]{\hyperref[#1]{#2 (p.~\pageref*{#1})}}
+% The two independently supplied sections need no assembly-specific labels.
+\newcommand{\LabelNextHeading}[1]{\AddToHookNext{cmd/@afterheading/after}{\label{#1}}}
+\fancypagestyle{reader}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[L]{\footnotesize\PageLink{tab:theorem-types}{Theorem table 2}}%
+  \fancyfoot[C]{\thepage}%
+  \fancyfoot[R]{\footnotesize\PageLink{sec:certificate-index}{Certificate index}}}
+
+\begin{document}
+% BEGIN FRAGMENT abstract.tex
+\title{Minimization windows for balanced complete bilayers on seven and eight points}
+\maketitle
+\begin{abstract}
+We compare all isomorphism classes of strict partial orders on seven or
+eight points, allowing arbitrary order dimension and counting nonisomorphic
+duals separately. For smoothing parameter $0<e\leq 1$, let $f_k(e)$ be the
+weight that the two-dimensional smoothed Benincasa--Dowker kernel assigns
+to an open interval of size $k$. The dimensionless action is $A_e=4eB_e$,
+where $B_e=n-2e\sum_k I_k f_k(e)$ and $I_k$ is the raw count of comparable
+pairs with exactly $k$ elements strictly between their endpoints.
+Write $(a_1,\ldots,a_s)$ for the ordinal sum of antichains
+of these sizes, listed from bottom to top. The minimization window $W_n$
+of the balanced complete bilayer $T_n=(\lfloor n/2\rfloor,\lceil n/2\rceil)$
+consists of the parameters $e$ for which $A_e(T_n)\leq A_e(P)$ for every
+$n$-point order $P$.
+
+Exact comparison of the action polynomials gives the closed windows
+$W_7=[(4-\sqrt{6})/10,U]$ and $W_8=[(5-\sqrt{10})/15,U]$,
+with common right endpoint $U=(5+\sqrt{10})/15$.
+On seven points, the only interior minimizers are $(3,4)$ and $(4,3)$.
+The left endpoint adds $(1,3,3)$, $(2,3,2)$, and $(3,3,1)$ to this list, and the right
+endpoint adds $(1,4,2)$ and $(2,4,1)$.
+On eight points, $(4,4)$ is the unique interior minimizer.
+At both endpoints it shares the minimum with exactly $(1,4,3)$, $(2,4,2)$, and $(3,4,1)$.
+\end{abstract}
+% END FRAGMENT abstract.tex
+
+\subsection*{Reading the classification}
+\noindent
+\PageLink{sec:assembly-intro}{Introduction},
+\PageLink{sec:finite-window}{theorem and proof}, and
+\PageLink{sec:assembly-limits}{scope and limits}.
+
+\noindent
+The \PageLink{tab:theorem-types}{second theorem table} gives
+the minimizing orders. Two examples work through the certificates at the
+\PageLink{sec:seven-lower-certificate}{seven-point left window endpoint}
+and the \PageLink{app:eight-endpoint}{eight-point domain endpoint}.
+
+\noindent
+The \PageLink{sec:certificate-index}{certificate index} matches
+the rows of that table to the relation codes on
+\PageLink{tab:seven-codes}{seven points} and
+\PageLink{tab:eight-codes}{eight points}.
+\clearpage
+
+\LabelNextHeading{sec:assembly-intro}
+% BEGIN FRAGMENT introduction.tex
+\section{Introduction}
+
+Consider two seven-element causal sets, a single element below six mutually
+incomparable elements, and three mutually incomparable elements below four
+mutually incomparable upper elements, with every lower element preceding every upper one.
+Write $P=(1,6)$ and $Q=(3,4)$ for these complete bilayers, listing their
+antichain sizes from bottom to top.
+A comparable pair chosen uniformly in either order always has an empty
+open interval.
+Yet $P$ offers $1\cdot6=6$ choices of pair and $Q$ offers $3\cdot4=12$.
+
+To see what this difference means for the action, let $I_k$ count pairs
+$x<y$ with exactly $k$ elements strictly between them in an $n$-element
+order, and let $r=\sum_{k=0}^{n-2}I_k$.
+For $r>0$, the interval spectrum of Eichhorn, Mack, Le and Wagner assigns
+$S_{k+2}=nI_k/r$ to an interval size of $k+2$, counting both endpoints.%
+\footnote{Eichhorn, Mack, Le and Wagner, arXiv:2605.27514v1,
+Sec.~III.B, p.~25, Eq.~(16).}
+Both orders therefore have $(S_2,\ldots,S_7)=(7,0,0,0,0,0)$. Normalization removes the factor of two in their raw counts.
+
+The two-dimensional smoothed Benincasa--Dowker action retains that factor.
+In Surya's dimensionless action $A_e=S_{2d}/\hbar=4eB_e$, an empty open
+interval has weight one, so a complete bilayer has $B_e=n-2eI_0$ at
+smoothing parameter $0<e\leq1$.%
+\footnote{Surya, arXiv:1110.6244v1, p.~3, Eqs.~(2)--(3), with the
+interval weights continued polynomially to $e=1$.}
+At the same $e$ the action difference is
+\[
+ A_e(P)-A_e(Q)=4e\big[(7-12e)-(7-24e)\big]=48e^2>0 .
+\]
+The three-layer order $H=(3,2,2)$ has
+ten empty open intervals between adjacent layers and six intervals with
+two elements between the outer layers.
+At $e=1$ both sizes have weight one, giving $A_1(H)=4[7-2(10+6)]=-100$,
+below $A_1(Q)=-68$ and $A_1(P)=-20$.
+For which $e$ does the balanced bilayer minimize the action among
+\emph{all} orders of the same size, and which orders tie with it?
+
+Bilayers also arise in thermal studies of intersections of two linear
+orders.
+At $N=50$, Surya measured the thermal mean action and order observables
+as the inverse temperature varied, finding numerical evidence for a
+transition between continuumlike and crystalline phases.%
+\footnote{Surya, arXiv:1110.6244v1, pp.~2--4, 6--8 and 11,
+Eq.~(4) and Fig.~3.}
+In the same ensemble, Glaser, O'Connor and Surya studied sizes from
+$N=20$ to $90$ and found finite-size evidence for a first-order transition
+from the scaling of thermal observables, including the specific heat.%
+\footnote{Glaser, O'Connor and Surya, arXiv:1706.06432v2, pp.~4--5,
+Eqs.~(1)--(2), and Sec.~4.3, pp.~25--28.}
+Their partition-function estimate isolates the contribution of a balanced
+bilayer at low temperature.%
+\footnote{Glaser et al., Sec.~3.1, pp.~9--10, displayed Eq.~(8).}
+The action of that bilayer gives an upper bound on the minimum at fixed size.
+Deciding when the bilayer attains this bound requires comparing it with every competitor at the
+same $e$.
+
+Eichhorn and colleagues asked how well interval spectra and other
+observables discriminate among nine generated classes of causal sets.
+In their main comparison at $n=2048$, the interval spectrum distinguished
+sprinklings into topologically trivial spacetimes from the other classes
+studied.%
+\footnote{Eichhorn et al., Sec.~IV, pp.~32--34, Eqs.~(32)--(34),
+p.~37 and Fig.~12 on p.~41.}
+The two seven-element bilayers show why the total number of comparable
+pairs matters when using that spectrum to rank individual actions.
+
+For $n\in\{7,8\}$, write $T_n=(\lfloor n/2\rfloor,\lceil n/2\rceil)$ for the
+balanced complete bilayer. We compare $T_n$ with every strict partial order
+on $n$ elements, allowing arbitrary order dimension.
+Section~\ref{sec:finite-window} determines the closed window of
+smoothing parameters for which $T_n$ attains the minimum and identifies
+every minimizing order up to order-preserving isomorphism at each point
+of the window.
+In its interior the seven-element minimizers are $(3,4)$ and its dual
+$(4,3)$, while the eight-element minimizer is $(4,4)$ alone.
+At either end of each window, additional three-layer orders tie with
+the balanced bilayer.
+% END FRAGMENT introduction.tex
+
+% The proof has its window table first and the table of directed types second.
+\AddToHookNext{env/center/after}{%
+  \LabelNextTable{tab:theorem-types}%
+  \AddToHookNext{env/tabular/after}{%
+    \par\smallskip\footnotesize
+    \PageLink{sec:certificate-index}{Certificate index}\enspace
+    \PageLink{tab:seven-codes}{Seven points}\enspace
+    \PageLink{tab:eight-codes}{Eight points}}}
+% BEGIN FRAGMENT proof.tex
+% Article fragment. Requires amsmath. For certificate fields and row indices see evidence.md.
+\section{The balanced-bilayer window on seven and eight elements}
+\label{sec:finite-window}
+
+The proof uses a finite computation. We check the signs of the difference
+polynomials $D_P$ defined below across all 371 rows for seven points and
+all 1,770 for eight points using the bundled certificates
+(see p.~\pageref{sec:replay} for replay instructions).
+
+Let $n\in\{7,8\}$ and $0<e\leq 1$. Let $\mathcal P_n$ be the set of
+irreflexive, transitive relations on $n$ elements up to directed order
+isomorphism. Two strict partial orders $P,Q$ represent the same type
+precisely when there is a bijection $u:P\to Q$ such that, for all $x,y\in P$,
+$x<_P y$ if and only if $u(x)<_Q u(y)$.
+We allow every order dimension. The dimension in the two-dimensional
+smoothed Benincasa--Dowker action specifies its kernel. Write
+$(a_1,\ldots,a_s)$ for the ordinal sum of antichains of these sizes from
+bottom to top. Put $T_n=(\lfloor n/2\rfloor,\lceil n/2\rceil)$ and
+$M_n=\lfloor n^2/4\rfloor$.
+
+For $0\leq k\leq n-2$, let $I_k(P)$ count pairs $x<_P y$ for which
+$\{z:x<_P z<_P y\}$ has size $k$. With $q=1-e$ set
+\[
+ \begin{gathered}
+ f_k=q^k-2keq^{k-1}+\binom{k}{2}e^2q^{k-2},\\
+ B_e(P)=n-2e\sum_{k=0}^{n-2} I_k(P)f_k,\qquad
+ A_e(P)=S_{2d}(P)/\hbar=4eB_e(P).
+ \end{gathered}
+\]
+The second summand of $f_k$ is included only for $k\geq 1$ and the
+third only for $k\geq 2$. Thus each $f_k$ is a
+polynomial, including at $e=1$.
+
+\paragraph{Theorem.}
+For each of these two values of $n$,
+\[
+ \{e\in(0,1]:\ \forall P\in\mathcal P_n,\ A_e(T_n)\leq A_e(P)\}
+       =[L_n,U_n]
+\]
+with the endpoints in the first table below. On this interval the
+minimum is $4e(n-2eM_n)$. At each endpoint and throughout the interior,
+the second table gives \emph{all} minimizing directed order types.
+It also gives the minimizers at the domain endpoint $e=1$. Each row
+number before a tuple identifies its interval-statistic class in the
+corresponding certificate. The tuples enumerate the individual order
+types in that class.
+
+Each row groups orders with the same interval counts, and “Roots” counts
+distinct roots in $(0,1)$ across all nonzero $D_P$. The cells are the
+individual roots, the open intervals they cut out of $(0,1)$ and $\{1\}$
+(row, root and cell indices start at zero).
+
+% Keep the certificate-generated rows verbatim. Set both bounds inline in table 1.
+\newcommand{\InlineBound}[2]{(#1)/#2}
+\AddToHookNext{env/tabular/begin}{\let\frac\InlineBound}
+% BEGIN certificate tables
+\begin{center}\small
+\begin{tabular}{rrrrrcc}
+$n$ & Classes & Rows & Roots & Cells & $L_n$ & $U_n$ \\
+\hline
+7 & 2045 & 371 & 231 & 464 & $\frac{4-\sqrt{6}}{10}$ & $\frac{5+\sqrt{10}}{15}$ \\
+8 & 16999 & 1770 & 1203 & 2408 & $(5-\sqrt{10})/15$ & $(5+\sqrt{10})/15$ \\
+\end{tabular}\end{center}
+
+\begin{center}\small
+\begin{tabular}{rcll}
+$n$ & Cell & $e$ & Minimizing rows and all their layer tuples \\
+\hline
+7 & 435 & $L_n$ & $367\!:\,(3,4),(4,3)$ \\
+ &  &  & $369\!:\,(1,3,3),(3,3,1)$ \\
+ &  &  & $370\!:\,(2,3,2)$ \\
+7 & 436 & $(L_n,U_n)$ & $367\!:\,(3,4),(4,3)$ \\
+7 & 437 & $U_n$ & $367\!:\,(3,4),(4,3)$ \\
+ &  &  & $368\!:\,(1,4,2),(2,4,1)$ \\
+7 & 463 & $1$ & $343\!:\,(2,2,3),(3,2,2)$ \\
+ &  &  & $344\!:\,(1,2,2,2),(2,2,2,1)$ \\
+\hline
+8 & 2333 & $L_n$ & $1767\!:\,(4,4)$ \\
+ &  &  & $1768\!:\,(1,4,3),(3,4,1)$ \\
+ &  &  & $1769\!:\,(2,4,2)$ \\
+8 & 2334 & $(L_n,U_n)$ & $1767\!:\,(4,4)$ \\
+8 & 2335 & $U_n$ & $1767\!:\,(4,4)$ \\
+ &  &  & $1768\!:\,(1,4,3),(3,4,1)$ \\
+ &  &  & $1769\!:\,(2,4,2)$ \\
+8 & 2407 & $1$ & $1552\!:\,(3,2,3)$ \\
+\hline
+\end{tabular}\end{center}
+% END certificate tables
+
+\paragraph{Proof.}
+Every strict pair of $T_n$ has empty open interval, so
+$B_e(T_n)=n-2eM_n$. For each $P$ this gives
+\[
+ \begin{gathered}
+ D_P(e)=M_n-\sum_{k=0}^{n-2}I_k(P)f_k,\\
+ B_e(P)-B_e(T_n)=2eD_P(e),\qquad
+ A_e(P)-A_e(T_n)=8e^2D_P(e).
+ \end{gathered}
+\]
+Both factors are positive throughout the domain. The window condition
+is therefore the simultaneous nonnegativity of every $D_P$. At any
+point satisfying it, the minimizing orders are precisely the inverse
+images of the zero rows under $P\mapsto (I_0(P),\ldots,I_{n-2}(P))$.
+
+\emph{Covering the orders.}
+Write $C_7$ for the seven-element Sturm certificate and $C_8$ for the
+eight-element production certificate. All row, root, factor and cell
+indices below start at zero. In $C_7$, \texttt{levels} records the number of
+representatives at each size. Starting from the empty order, the enumeration
+adjoins a maximal element above each ideal of every retained representative. Given any nonempty order,
+deleting one of its maximal elements leaves such a parent, and its
+predecessors form an ideal. Induction proves surjectivity at every size.
+For each child, sort vertices by predecessor count and then by decreasing
+successor count. The first count strictly increases along comparisons.
+Minimizing the triangular relation code over all permutations within
+the tied blocks gives the same code for isomorphic directed orders. Equal codes give an explicit isomorphism. Computing the open-interval
+counts on every retained code partitions the last level into
+\texttt{statistics[i].relations} with common vector \texttt{I}.
+
+For $C_8$, the relation code in each entry of \texttt{groups[i].reps} is decoded as an
+array of strict predecessor masks. Irreflexivity and transitivity are
+checked, and each interval is recounted as the intersection of the
+successors of its lower endpoint with the predecessors of its upper
+endpoint. The verifier partitions vertices by isomorphism-invariant
+degree multisets of their neighbours and minimizes the successor matrix
+over all color-preserving orderings. Distinct representatives have distinct
+canonical matrices. To prove completeness, let $E(P)$ be the number
+of linear extensions, counted recursively by choosing a minimal remaining
+element, and $a(P)$ the size of the automorphism group, counted in the
+canonicalization. Automorphisms act freely on linear extensions. Two
+extensions define the same naturally labeled relation exactly when they
+are related by this action. Each class therefore contributes $E(P)/a(P)$
+distinct relations on the fixed natural labels. Independently, inserting
+the largest label above each ideal counts all such relations exactly
+once, since deleting that fixed label determines its parent. This count
+and the sum of the certified positive contributions both give
+$2{,}800{,}472$. If a class were missing, the sum over the listed classes
+would be strictly smaller than the independently counted total. This
+accounts for every order in $\mathcal P_n$, including every class in
+each fibre of $I$.
+
+\emph{Covering the parameter.}
+In both certificates \texttt{D} gives integer coefficients in ascending
+degree. Multiplying the stored scalar and factor powers recovers this
+polynomial. The identically zero row has sign zero on the entire domain.
+For the other rows the factor list and the ordered \texttt{roots} give
+all distinct roots in $(0,1)$. The verification uses rational arithmetic. Sturm variation counts give the number of distinct interior roots,
+and disjoint rational isolators certify one event apiece. An exact
+rational root may have a singleton isolator. Incidence with a shared
+root is determined by factor divisibility. Endpoints of the domain are
+handled separately in the root count.
+
+If there are $r$ interior events in increasing order, root $j$ is cell
+$2j+1$ ($0\leq j<r$). The $r+1$ intervening open intervals, including
+the first and last gaps, are the even cells $0,\ldots,2r$. Cell $2r+1$
+is $\{1\}$. These disjoint cells exhaust $(0,1]$. A nonzero polynomial
+has constant sign between successive events, so an exact rational
+sample suffices in each gap. At a root, every incident row vanishes
+and each other row retains the sign of the preceding gap. At $1$ the
+sign is obtained from the sum of the coefficients.
+
+For seven elements, scanning every \texttt{statistics[i].signs} gives
+no negative entry precisely on cells 435 through 437. For eight, the
+same scan, reconstructed from \texttt{groups}, gives cells 2333 through
+2335. On each of these cells \texttt{strata} of $C_8$ records the full
+list \texttt{ties}. On each other cell it supplies a negative row
+\texttt{beat}. Thus the common nonnegativity set for each size consists
+of one gap and its two endpoints. Put
+$g(e)=10e^2-8e+1$ and $h(e)=15e^2-10e+1$.
+In $C_7$, roots 217 and 218 belong respectively to factors 212 ($g$)
+and 209 ($h$). Their isolators lie to the left of $2/5$ and to the
+right of $1/3$, respectively. In $C_8$, roots 1166 and 1167 both
+belong to factor 1688 ($h$), with isolators respectively below and
+above $1/3$. These positions relative to the quadratic vertices select
+the radicals displayed in the theorem.
+
+\emph{Recovering equality.}
+On a nonnegative cell take the union of \emph{every} representative
+list in its zero rows. In $C_7$ bit $j(j-1)/2+i$ encodes $i<_P j$
+in natural labels. In $C_8$ byte $j$ encodes the full predecessor set
+of vertex $j$. Peeling consecutive minimal layers and checking that
+each vertex has exactly all earlier layers as its past gives the
+tuples in the table. For example, seven-element row 367 contains both
+$(3,4)$ and $(4,3)$. In eight-element row 1768 the minimal layer has
+size one in one representative and size three in the other. The two
+representatives cannot be order-isomorphic. At the seven-element lower
+endpoint, rows 367, 369 and 370 contribute respectively two, two and
+one directed types, giving five minimizers at that point. This inverse-image step
+proves exhaustiveness for individual orders, including nonisomorphic
+duals.
+
+\emph{Excluding the complement and checking $e=1$.}
+For a complete three-layer order $(a,b,c)$ the only interval counts
+are $I_0=b(a+c)$ and $I_b=ac$. At seven elements, $(2,3,2)$ has
+$D=4(e-1)g(e)<0$ for $0<e<L_7$, and $(2,4,1)$ has
+$D=-2(1-e)^2h(e)<0$ for $U_7<e<1$ (rows 370 and 368). At eight
+elements, $(2,4,2)$ has $D=-4(1-e)^2h(e)<0$ on both open exterior
+pieces (row 1769). Each strict inequality excludes $T_n$ throughout
+the indicated range. This comparison supplies a witness at each such $e$.
+
+At $e=1$ the right-hand witnesses have $D=0$. Direct evaluation gives
+$f_0=1,\ f_1=-2,\ f_2=1$, and $f_k=0$ for $k>2$. For seven elements
+the least coefficient sum across all rows is $-4$, attained precisely
+in rows 343 and 344. Hence the minimum of $B_1$ is $-25$, below
+$B_1(T_7)=-17$. For eight elements the least sum is $-5$, attained
+only in row 1552. Its sole representative $(3,2,3)$ has $B_1=-34$,
+below $B_1(T_8)=-24$. Multiplying by four gives $\min A_1=-100$ on
+seven elements and $\min A_1=-136$ on eight. Expanding these minimizing
+rows gives the last cell for each size in the table. This completes the proof.
+% END FRAGMENT proof.tex
+
+\LabelNextHeading{sec:assembly-limits}
+% BEGIN FRAGMENT limits.tex
+\section{Scope of the classification}
+
+The two-dimensional smoothed Benincasa--Dowker kernel assigns an action to
+every finite order considered here, whatever its order dimension. At fixed
+$n$ and $0<e\leq1$, the window criterion compares the balanced complete bilayer
+with every strict partial order on $n$ points. For $n=7,8$, the theorem
+identifies every minimizing directed isomorphism class at each point of
+the closed window and, separately, at the domain endpoint $e=1$.
+Order reversal preserves every open-interval count. It therefore preserves
+the action, even when it exchanges two distinct minimizing classes.
+
+On either open interval $0<e<L_n$ or $U_n<e<1$, the certificate supplies
+a competitor of strictly lower action than the balanced bilayer. The full
+set of minimizing classes on those intervals remains undetermined here.
+The endpoint illustrates the distinction. At eight points and $e=1$,
+the negative witness in certificate row $1274$ has dimensionless action
+$-104$, below the bilayer value $-96$. Comparing all $1{,}770$ rows
+gives a still lower value, $-136$, attained only by $(3,2,3)$ in
+row $1552$.
+
+The inclusion of the seven-point window in the eight-point window gives
+one comparison between consecutive sizes. The windows for $n\geq9$ and their dependence
+on size remain open here. Likewise, the minimum at
+fixed size and smoothing parameter does not determine a thermal average.
+That calculation requires a measure on orders and the weights of orders
+above the minimum. A continuum interpretation would also require a
+specified scaling of the finite models and a convergence argument.
+% END FRAGMENT limits.tex
+
+\clearpage
+\section*{Reproduction, formalization and AI assistance}
+\label{sec:replay}
+\addcontentsline{toc}{section}{Reproduction, formalization and AI assistance}
+
+From the repository root, the two commands
+\begin{verbatim}
+python3 -B check_packet.py
+python3 -OB check_packet.py
+\end{verbatim}
+verify \texttt{MANIFEST.sha256}, check the claim register and the eight-point
+run record, regenerate the tables from the certificates, run the readers and
+negative controls, and check both theorem tables and both certificate indexes.
+
+The theorem takes $f_k$, $B_e$ and $A_e$ in Section~\ref{sec:finite-window}
+as definitions. Checking the attributions in the introduction, including
+the spectrum normalization and the identification of $4eB_e$ with
+$S_{2d}/\hbar$, requires the cited papers. The replay covers the finite
+comparison under these definitions.
+
+The proof scripts in \texttt{formal/Window.lean} have not been type-checked
+as a whole. Lean 4.35.0 checked only a modified excerpt without Mathlib
+or \texttt{Iso}. The window results \texttt{window7} and \texttt{window8}
+assume \texttt{Catalogue}, \texttt{RootEvidence} and \texttt{Exterior}.
+The finite evidence remains unformalized. The propositions
+\verb|L1_seven| and \verb|L1_eight| state the full claims without proofs.
+
+Codex helped reproduce the finite tables, compare the reported values,
+cross-check the eight-point ties and minimum at $e=1$, and revise the
+replay checks. Claude helped compare the action formula and related
+literature and assemble the claim list and release candidate.
+Tatsuhiko Takimoto is responsible for the work.
+
+\clearpage
+\appendix
+\pagestyle{reader}
+% In the eight-point example the action table follows the witness-code table.
+\AddToHookNext{env/center/after}{\LabelNextTable{tab:endpoint-actions}}
+% BEGIN FRAGMENT appendix.tex
+% Input after \appendix in a document containing the proof section and amsmath.
+\section{Reading the endpoint certificates}
+\label{app:endpoints}
+
+At $L_7$, all rows are nonnegative and the zero rows yield every
+minimizer. At $e=1$ on eight elements, a negative row excludes the
+balanced bilayer. Finding the minimizers there requires comparing
+all the row values.
+
+We keep the domain $0<e\leq1$ and the set $\mathcal P_n$ of all strict
+partial orders on $n\in\{7,8\}$ elements up to directed order isomorphism,
+with arbitrary order dimension. Each interval-statistic row groups
+the orders with a common vector $(I_0,\ldots,I_{n-2})$ and hence a common
+difference polynomial $D_P$. For the balanced bilayer
+$T_n=(\lfloor n/2\rfloor,\lceil n/2\rceil)$,
+Section~\ref{sec:finite-window} gives
+\[
+ B_e(P)-B_e(T_n)=2eD_P(e),\qquad
+ A_e(P)-A_e(T_n)=8e^2D_P(e),\qquad A_e=S_{2d}/\hbar.
+\]
+Indices for rows, roots, factors, cells and vertices are zero-based.
+The list $(d_0,\ldots,d_k)$ denotes $\sum_{t=0}^k d_t e^t$.
+In \texttt{tables.md}, \emph{Orders} and \emph{Statistics} count the
+classes and rows in the proof, and $L,R$ denote $L_n,U_n$.
+The \emph{Region} and \emph{Cell} columns locate the parameter.
+The \emph{Row}, \emph{Layers} and \emph{Relation code} columns locate
+a representative within that cell.
+
+\subsection{All ties at the seven-element window's left endpoint}
+\label{sec:seven-lower-certificate}
+
+Select the left region under \emph{All minimizing order types}
+for $n=7$. Its five entries share cell 435. In \texttt{tables.json},
+this is the \texttt{regions} entry labelled \texttt{left} for $n=7$.
+In the seven-element Sturm certificate $C_7$, root $j$ occupies cell
+$2j+1$, so $j=(435-1)/2=217$. The first three entries of
+\texttt{roots[217]} give the two bounds and the factor number
+\[
+ (a,b)=\left(\frac{81291}{524288},\frac{162583}{1048576}\right),\qquad \text{factor }212.
+\]
+The coefficients $(1,-8,10)$ of \texttt{factors[212]} are in ascending
+degree, so $g(e)=10e^2-8e+1$. Here $g(a)>0>g(b)$ and $b<\frac{2}{5}$.
+Of the roots $(4\pm\sqrt{6})/10$, it therefore contains
+$L_7=(4-\sqrt{6})/10$. These data recover the root, factor, isolator
+and radical in the left \texttt{boundaries} entry.
+
+Reading \texttt{statistics[i].signs[435]} over all 371 rows gives 368 positive entries, no negative
+entries and three zeros, in rows 367, 369 and 370. To check the signs, reduce each
+$D_P$ modulo $g$. A zero remainder gives a zero at $L_7$. Each
+remaining polynomial of degree at most one is positive at both ends
+of the isolator and hence at $L_7$. Row 367 has
+$D\equiv0$ (scale zero and an empty factor list). In rows 369 and 370,
+factors 134 and 212 both have multiplicity one. They are $e-1$ and
+$g(e)$, respectively, and the stored scales give
+\[
+ D_{369}(e)=3(e-1)g(e),\qquad D_{370}(e)=4(e-1)g(e).
+\]
+Since $0<L_7<1$, it is the common factor $g$ that makes these two
+rows vanish at $L_7$. The sign count proves minimality of $T_7$
+there and restricts equality to the orders in the three zero rows.
+
+To recover the orders as in \emph{Recovering equality}, let $r$ be
+the integer represented by a hexadecimal entry of \texttt{relations}.
+Bit $j(j-1)/2+i$ of $r$ indicates $i<_P j$ for $0\le i<j\le6$.
+Write $m_j=\sum_{i<_P j}2^i$ for the strict predecessor mask of $j$.
+The following table expands every entry of the three lists. Masks are
+in decimal and layer sizes run from bottom to top.
+\[
+\begin{array}{rlll}
+ \text{Row} & r\ \text{(hex)} & (m_0,\ldots,m_6) & \text{Layer sizes}\\
+ \hline
+ 367 & \texttt{39df8} & (0,0,0,7,7,7,7) & (3,4)\\
+ 367 & \texttt{7bfc0} & (0,0,0,0,15,15,15) & (4,3)\\
+ 369 & \texttt{7bfcb} & (0,1,1,1,15,15,15) & (1,3,3)\\
+ 369 & \texttt{1f9df8} & (0,0,0,7,7,7,63) & (3,3,1)\\
+ 370 & \texttt{ffcde} & (0,0,3,3,3,31,31) & (2,3,2)\\
+\end{array}
+\]
+
+For \texttt{7bfcb}, vertex $0$ alone has empty past. Removing it
+exposes vertices $1,2,3$, each with original past $\{0\}$. Removing
+these three leaves $4,5,6$, each with original past $\{0,1,2,3\}$.
+For the other code in row 369, \texttt{1f9df8}, vertices $0,1,2$
+have empty past, vertices $3,4,5$ have past $\{0,1,2\}$, and vertex
+$6$ has past $\{0,1,2,3,4,5\}$. These orders are dual, and their
+different numbers of minimal elements distinguish their directed
+isomorphism classes.
+
+In each line, the bottom vertices have mask zero. After removing the
+first $s$ vertices in whole layers, the next layer consists of vertices
+with mask $2^s-1$. Thus the original past of every vertex is exactly
+the union of the earlier layers, which proves that the order is the
+indicated ordinal sum of antichains. Conversely, the displayed layer sizes assign these
+same masks to successive labels and recover $r$ by
+$\sum_{j=0}^6 m_j 2^{j(j-1)/2}$. Thus each of the five types in the
+left-endpoint table determines its certificate code and row, and every
+code in those rows occurs once.
+
+At the separate domain endpoint \(e=1\), the seven-element entry in
+\emph{Strict witnesses outside the window} selects \((3,2,2)\) from
+row 343. The proof's coefficient-sum comparison at cell 463 gives
+\(D_P(1)=-4\) in both minimizing rows, 343 and 344. The four types in
+those two rows all have \(B_1=-25\).
+
+\subsection{A witness and the eight-element minimum at \(e=1\)}
+\label{app:eight-endpoint}
+
+\paragraph{Reading the witness.}
+With 1203 interior roots in \(C_8\), the domain endpoint \(e=1\) is
+cell \(2\cdot1203+1=2407\). The field
+\texttt{strata[2407].beat} selects row 1274 of \texttt{groups}.
+All four codes in this row give $(I_0,\ldots,I_6)=(11,0,6,0,0,0,0)$.
+To compare encodings, match this vector first, then check directed
+isomorphism of the decoded orders within the row.
+The ascending coefficient vector of row 1274 is \((-1,36,-36)\), so every order
+in this row has \(D_P(1)=-1\). Table entries below give every code in
+\texttt{groups[1274].reps}. Reading a code from left to right, each
+successive pair of hexadecimal digits is the mask of one vertex.
+\begin{center}\small
+\begin{tabular}{ll}
+Relation code & Decimal predecessor masks $(m_0,\ldots,m_7)$\\
+\hline
+\texttt{000000000e0e3e3f} & $(0,0,0,0,14,14,62,63)$ \\
+\texttt{0000000407073737} & $(0,0,0,4,7,7,55,55)$ \\
+\texttt{00000006061e1e1f} & $(0,0,0,6,6,30,30,31)$ \\
+\texttt{00000203031b1b1b} & $(0,0,2,3,3,27,27,27)$ \\
+\end{tabular}
+\end{center}
+In table order the sorted lists of predecessor counts are
+$(0,0,0,0,3,3,5,6)$, $(0,0,0,1,3,3,5,5)$, $(0,0,0,2,2,4,4,5)$ and $(0,0,1,2,2,4,4,4)$.
+An order isomorphism preserves this multiset, so the four codes represent
+pairwise nonisomorphic directed orders.
+
+Each layer annotation in this list is \texttt{null}. For example, let
+\(p_j\) be byte \(j\) of \texttt{bytes.fromhex(code)} for the first code,
+\texttt{000000000e0e3e3f}. Bit \(i\) of \(p_j\), counted from the least significant bit,
+is set exactly when \(i<_P j\). Write \(S_j\) for the resulting strict
+predecessor set. The first four bytes vanish, and bytes 4 and 5 are both
+hexadecimal \texttt{0e}. Decoding all eight bytes gives
+\[
+\begin{aligned}
+ S_0=S_1=S_2=S_3&=\emptyset, & S_4=S_5&=\{1,2,3\},\\
+ S_6&=\{1,2,3,4,5\}, & S_7&=\{0,1,2,3,4,5\} .
+\end{aligned}
+\]
+Thus vertex 0 is minimal and precedes vertex 7, while it is incomparable
+with vertex 4.
+
+\paragraph{Expanding the minimizing row.}
+For each of the 1770 rows, form \(s_i=\sum_k d_{ik}\) from the ascending
+coefficients \((d_{ik})_k\) in \texttt{groups[i].D}. The least sum is
+\(-5\). Collecting every \(i\) with this sum gives the singleton
+\(\{1552\}\), in agreement with \texttt{one\_min}. Expanding its full
+representative list gives the single code \texttt{00000007071f1f1f}.
+Set \(L_0=\{0,1,2\}\), \(L_1=\{3,4\}\), \(L_2=\{5,6,7\}\).
+The bytes give \(S_j=\emptyset\) on \(L_0\), \(S_j=L_0\) on \(L_1\),
+and \(S_j=L_0\cup L_1\) on \(L_2\). These sets specify every strict
+comparison of the ordinal sum \((3,2,3)\). As the rows cover all 16,999
+directed order types, this is the unique minimizing type at \(e=1\).
+
+All 16 strict pairs of \(T_8=(4,4)\) have empty open intervals,
+so \(B_1(T_8)=8-2\cdot16=-24\). Substituting in the two action
+formulas gives \(B_1(P)=-24+2D_P(1)\) and \(A_1(P)=4B_1(P)\).
+\begin{center}
+\begin{tabular}{lrrr}
+Order or statistic row & \(D_P(1)\) & \(B_1(P)\) & \(A_1(P)\) \\
+\hline
+\(T_8=(4,4)\) & \(0\) & \(-24\) & \(-96\) \\
+Row 1274 & \(-1\) & \(-26\) & \(-104\) \\
+Row 1552 & \(-5\) & \(-34\) & \(-136\) \\
+\end{tabular}
+\end{center}
+The cell witness therefore lies 8 above the minimum in \(B_1\) and
+32 above it in \(A_1\).
+
+The \(n=8,\ e=1\) entry under \emph{Strict witnesses outside the window}
+in \texttt{tables.md} selects row 1552. Its counterpart in the
+\(n=8\) case of \texttt{tables.json} is the \texttt{witnesses} entry
+with \texttt{domain} equal to \texttt{e=1} and \texttt{coeff} equal to
+\((-5,54,-54)\). The table generator \texttt{eight.py} obtains this entry
+in \texttt{build()} by taking the least coefficient sum and expanding
+the attaining rows. In Section~\ref{sec:finite-window},
+\emph{Recovering equality} supplies the predecessor-mask decoding rule,
+and \emph{Excluding the complement and checking \(e=1\)} uses the same
+coefficient sum to give row 1552 in the theorem's cell-2407 entry.
+% END FRAGMENT appendix.tex
+% BEGIN FRAGMENT index.tex
+\clearpage
+\section{Certificate index}
+\label{sec:certificate-index}
+
+To trace a line of the \PageLink{tab:theorem-types}{second theorem table},
+read its point count \(n\), cell \(c\) and statistic row \(i\). A blank
+entry repeats the point count, cell and parameter from the line above.
+The \PageLink{tab:seven-codes}{seven-point index} and the
+\PageLink{tab:eight-codes}{eight-point index} give the cell and parameter
+on every line and pair each layer tuple with its relation code. To
+return from a certificate, find the code in the index for its point
+count, then match the cell and row in the theorem. A code can occur
+at several parameter values.
+
+In the accompanying repository,
+\path{replay/tables.md} and \path{replay/tables.tex} use the same headings and row keys.
+The companion \path{replay/tables.json} records the window entries and the
+complete seven-point minimum at \(e=1\).
+Two cells have worked examples. For \(n=7\), cell 435, follow rows
+367, 369 and 370 through the
+\PageLink{sec:seven-lower-certificate}{left-endpoint example}.
+Its closing paragraph also identifies both minimizing rows in cell 463.
+For \(n=8\), cell 2407, follow row 1552 through the
+\PageLink{app:eight-endpoint}{domain-endpoint example},
+then compare its value with the four witnesses in row 1274 in the
+\PageLink{tab:endpoint-actions}{action table}.
+
+\LabelNextTable{tab:seven-codes}
+% BEGIN FRAGMENT seven-index.tex
+% Input in a document containing the finite proof section and the certificate appendix.
+\subsection{Seven-point theorem rows and their certificates}
+\label{sec:seven-row-index}
+
+The second table of the theorem in Section~\ref{sec:finite-window}
+gives the minimizers among all seven-point strict partial orders up to
+directed order isomorphism. The eight entries below follow its printed lines,
+including the continuation lines. Here $L_7=(4-\sqrt{6})/10$ and
+$U_7=(5+\sqrt{10})/15$. Cell 435 is root 217, cell 436 is the open
+interval between roots 217 and 218, and cell 437 is root 218.
+Cell 463 is the domain endpoint $e=1$. The sign column records the sign
+of $D_i(e)=(B_e(P)-B_e(T_7))/(2e)$ for any order $P$ in row $i$.
+
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllll@{}}
+Cell $c$ & Parameter & Row $i$ & Sign & Layer tuple $\mapsto$ relation code \\
+\hline
+435 & $e=L_7$ & 367 & \texttt{0} &
+ $(3,4)\mapsto\texttt{39df8}$, $(4,3)\mapsto\texttt{7bfc0}$ \\
+435 & $e=L_7$ & 369 & \texttt{0} &
+ $(1,3,3)\mapsto\texttt{7bfcb}$, $(3,3,1)\mapsto\texttt{1f9df8}$ \\
+435 & $e=L_7$ & 370 & \texttt{0} & $(2,3,2)\mapsto\texttt{ffcde}$ \\
+436 & every $e\in(L_7,U_7)$ & 367 & \texttt{0} &
+ $(3,4)\mapsto\texttt{39df8}$, $(4,3)\mapsto\texttt{7bfc0}$ \\
+437 & $e=U_7$ & 367 & \texttt{0} &
+ $(3,4)\mapsto\texttt{39df8}$, $(4,3)\mapsto\texttt{7bfc0}$ \\
+437 & $e=U_7$ & 368 & \texttt{0} &
+ $(1,4,2)\mapsto\texttt{ffc4b}$, $(2,4,1)\mapsto\texttt{1f8cde}$ \\
+463 & $e=1$ & 343 & \texttt{-} &
+ $(2,2,3)\mapsto\texttt{7bfde}$, $(3,2,2)\mapsto\texttt{ffdf8}$ \\
+463 & $e=1$ & 344 & \texttt{-} &
+ $(1,2,2,2)\mapsto\texttt{ffdfb}$, $(2,2,2,1)\mapsto\texttt{1fbfde}$ \\
+\end{tabular}
+\end{center}
+
+\paragraph{Reading a window entry.}
+Paths below are relative to the repository root. In
+\texttt{replay/tables.md}, select \emph{All minimizing order types}.
+The keys are $n=7$, the region (\texttt{left}, \texttt{interior},
+\texttt{right} for cells 435, 436, 437 respectively), cell $c$ and row $i$.
+Each matching line supplies one layer tuple and one hexadecimal code.
+In \texttt{replay/tables.json}, select the object with \texttt{n}
+equal to 7 in \texttt{cases}. Within its \texttt{regions} select the
+same \texttt{region} and \texttt{cell}. The field \texttt{zero\_rows}
+lists the statistic rows. Select every entry of \texttt{reps} with
+\texttt{row} equal to $i$ and read its \texttt{layers} and \texttt{code}.
+The source of these records is the seven-point certificate in
+\texttt{replay/data/seven-certificate.json}.
+
+In row \texttt{statistics[i]},
+the field \texttt{D} gives the coefficients
+of $D_i$ in ascending degree, \texttt{signs[c]} gives the printed sign,
+and \texttt{relations} gives all the listed codes for this row. Both
+indices start at zero. Scanning the 371 signs in each of cells 435, 436
+and 437 gives respectively three, one and two zero rows. Every other
+sign there is positive. At the left endpoint
+Section~\ref{sec:seven-lower-certificate} expands the three zero rows
+into all five types. The open cell has two types at every $e$ and the
+right endpoint has four.
+
+\paragraph{Reading the domain endpoint.}
+At cell 463 twelve rows have a negative sign. Evaluate each of the
+371 rows by summing its coefficients
+in \texttt{D}. The least sum is $-4$, attained exactly by rows 343
+and 344 with coefficient lists $(-4,36,-36)$ and
+$(-6,60,-108,80,-30)$, respectively. Since $B_1(T_7)=-17$ and
+$B_1(P)=-17+2D_i(1)$, all four orders in these rows have $B_1=-25$.
+In the seven-point JSON case select \texttt{epsilon\_one.minima} by
+\texttt{row}, then read every pair \texttt{layers}, \texttt{code}.
+The common minimum is in \texttt{epsilon\_one.B}.
+
+Under \emph{Strict witnesses outside the window} in \texttt{tables.md},
+the key $n=7$, $e=1$ selects just $(3,2,2)$ in row 343. Its JSON
+counterpart is the \texttt{witnesses} entry with \texttt{domain} equal
+to \texttt{e=1}, whose \texttt{code} is \texttt{ffdf8}. The certificate's
+\texttt{outside[2]} selects \texttt{ffdfb} in row 344, recorded in the
+same JSON witness entry under \texttt{sturm\_witness.code}.
+Omitting row 344
+from the proposed list leaves the displayed row-343 witness intact. Comparing the
+list against all attaining rows and \texttt{epsilon\_one.minima} detects
+both missing codes, \texttt{ffdfb} and \texttt{1fbfde}.
+
+\paragraph{Returning from a code to a theorem line.}
+Interpreting a code as a hexadecimal integer $r$, bit $j(j-1)/2+i$
+(counting from zero at the least significant bit) gives $i<_P j$ for
+$0\le i<j\le6$. Repeatedly remove all current minima, checking that the
+original predecessors of each vertex removed are exactly the vertices of
+the earlier layers. The successive layer sizes then give the directed
+ordinal sum, bottom to top. Compare the full set of (tuple, code) pairs
+in the certificate row with the entries selected above, irrespective of
+their order in either file. The cell and statistic row then locate the
+corresponding line of the theorem even when a type recurs at several
+parameter values.
+% END FRAGMENT seven-index.tex
+
+\LabelNextTable{tab:eight-codes}
+% BEGIN FRAGMENT eight-index.tex
+% Include after the proof section and the endpoint appendix.
+\subsection{Eight-element theorem rows and their certificates}
+\label{app:eight-row-index}
+
+The second table of the theorem in Section~\ref{sec:finite-window}
+lists all minimizing directed order types on eight elements, of arbitrary
+order dimension, at the parameters indexed below. In the source table
+\texttt{replay/tables.md}, the window endpoints
+$L,R$ are the theorem's $L_8=(5-\sqrt{10})/15$ and
+$U_8=(5+\sqrt{10})/15$. Under \emph{Boundary roots}, the keys
+$(8,\mathrm{left})$ and $(8,\mathrm{right})$ give root events 1166 and 1167,
+both defined by factor 1688. These consecutive roots delimit cell 2334, so its line
+applies to \emph{every} $e$ in the open interval.
+
+\paragraph{Reading a line in either direction.}
+For the first seven lines below, look up \emph{All minimizing order types}
+by $n=8$, \emph{Region}, \emph{Cell} and \emph{Row}. Cells 2333, 2334
+and 2335 have region keys \texttt{left}, \texttt{interior} and
+\texttt{right}, respectively. In the adjacent \texttt{tables.json}, select
+the entry of \texttt{cases} with \texttt{n} equal to 8. Within its
+\texttt{regions}, match \texttt{region} and \texttt{cell}, then read
+\texttt{row}, \texttt{code} and \texttt{layers} in each matching entry
+of \texttt{reps}. The \emph{Relation code} and \emph{Layers} columns give the
+same pairs. The index orders them as in the theorem. The last line
+uses \emph{Strict witnesses outside the
+window}, with keys $n=8$, \emph{Domain} $e=1$ and \emph{Row} 1552.
+
+The original eight-element certificate is stored at
+\par\noindent
+\texttt{replay/\allowbreak data/\allowbreak eight-certificate.json.gz}.
+\par\noindent
+All indices start at zero. For a window cell $c$, \texttt{strata[$c$].ties} gives the statistic
+rows $i$. Each pair in \texttt{groups[$i$].reps} gives the relation code
+and its layer annotation. In reverse, the code and the cell locate the
+table entry and hence the theorem line $(8,c,i)$. At the domain endpoint
+the row comes from the minimum over all \texttt{groups}, as detailed below.
+
+\begingroup
+\newcommand{\EightIndexRep}[2]{\texttt{#1}\enspace $#2$}
+\newcommand{\EightIndexPair}[4]{\begin{tabular}[t]{@{}l@{}}\EightIndexRep{#1}{#2}\\\EightIndexRep{#3}{#4}\end{tabular}}
+\begin{center}\small
+\begin{tabular}{@{}rcrl@{}}
+Cell & Parameter & Row & \multicolumn{1}{l}{Relation code and layers (bottom first)} \\
+\hline
+2333 & $e=L_8$ & 1767 & \EightIndexRep{000000000f0f0f0f}{(4,4)} \\
+2333 & $e=L_8$ & 1768 & \EightIndexPair{00010101011f1f1f}{(1,4,3)}{000000070707077f}{(3,4,1)} \\
+2333 & $e=L_8$ & 1769 & \EightIndexRep{0000030303033f3f}{(2,4,2)} \\
+2334 & $L_8<e<U_8$ & 1767 & \EightIndexRep{000000000f0f0f0f}{(4,4)} \\
+2335 & $e=U_8$ & 1767 & \EightIndexRep{000000000f0f0f0f}{(4,4)} \\
+2335 & $e=U_8$ & 1768 & \EightIndexPair{00010101011f1f1f}{(1,4,3)}{000000070707077f}{(3,4,1)} \\
+2335 & $e=U_8$ & 1769 & \EightIndexRep{0000030303033f3f}{(2,4,2)} \\
+2407 & $e=1$ & 1552 & \EightIndexRep{00000007071f1f1f}{(3,2,3)} \\
+\hline
+\end{tabular}
+\end{center}
+\endgroup
+
+Read the code in pairs of hex digits from left to right. Bit $k$ of
+byte $j$ records $k<_P j$. To recover a layer, remove the current
+minimal vertices and check that each one's original predecessor mask
+contains exactly the vertices in the earlier layers. Conversely, for
+these codes the labels run consecutively through the layers. If a
+layer of size $a$ follows $s$ vertices, write the byte $2^s-1$ exactly
+$a$ times. This recovers the displayed code from its tuple. For
+example, the two entries of row 1768 start with one and three zero
+bytes, respectively. The counts of minimal elements distinguish the
+two directed types. Both occur at each window endpoint.
+
+\paragraph{The domain endpoint.}
+The field \texttt{strata[2407].beat} selects row 1274.
+Section~\ref{app:eight-endpoint} decodes all four entries in
+\texttt{groups[1274].reps}.
+The coefficients $(-1,36,-36)$ sum to $-1$. Since
+$B_1=-24+2D(1)$ and $A_1=4B_1$, all four have $A_1=-104$ and beat
+$T_8$, whose action is $-96$. Summing \texttt{groups[$i$].D} in each
+of the 1,770 rows gives the least sum $-5$ only at $i=1552$, in
+agreement with \texttt{one\_min} $=[1552]$. The eight-point
+\texttt{witnesses} entry with \texttt{domain} equal to \texttt{e=1}
+has \texttt{row} 1552, the \texttt{code} and \texttt{layers} of the
+last index line, and \texttt{coeff} $=(-5,54,-54)$. Its \texttt{B1}
+and \texttt{B1\_reference} are $-34$ and $-24$. This recovers the
+polynomial $-54e^2+54e-5$ in the source table. The sole representative
+of row 1552 attains $A_1=-136$. Using the cell's four witnesses as
+the minimizing set would omit this code and raise the claimed
+minimum by 32.
+% END FRAGMENT eight-index.tex
+% END FRAGMENT index.tex
+\end{document}
